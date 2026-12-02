@@ -1,0 +1,8 @@
+[
+    {
+        "id": 1,
+        "username": "Administracion",
+        "password_hash": "scrypt:32768:8:1$szXnYkLMMM6nXlXj$e6d5d8814384602b4a07075cb702e3b25bb9ef5a46261cdd7f3562db8d49818dd9577575fe9399fc96b447d2c792876c993a5f59f407b6f0f6071c6706109594",
+        "role": "admin"
+    }
+]

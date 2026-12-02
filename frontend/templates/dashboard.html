@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Ocean Pearl</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard-layout">
+
+    <!-- MENÚ LATERAL -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <img
+                src="{{ url_for('static', filename='img/OceanPearl_Logo.png') }}"
+                alt="Ocean Pearl"
+                class="sidebar-logo"
+            >
+
+            <h2>OCEAN PEARL</h2>
+            <p>HOTEL MANAGEMENT</p>
+        </div>
+
+        <span class="sidebar-section">MENÚ PRINCIPAL</span>
+
+        <nav class="sidebar-nav">
+
+            <a href="{{ url_for('dashboard') }}"
+               class="nav-link active">
+                <span class="nav-icon">⌂</span>
+                Dashboard
+            </a>
+
+            <span class="nav-link upcoming">
+                <span class="nav-icon">▦</span>
+                Habitaciones
+            </span>
+
+            <span class="nav-link upcoming">
+                <span class="nav-icon">▤</span>
+                Reservas
+            </span>
+
+            <span class="nav-link upcoming">
+                <span class="nav-icon">♙</span>
+                Clientes
+            </span>
+
+            <span class="nav-link upcoming">
+                <span class="nav-icon">♧</span>
+                Notificaciones
+            </span>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="admin-profile">
+                <div class="admin-avatar">A</div>
+
+                <div class="admin-info">
+                    <strong>{{ session.username }}</strong>
+                    <span>Administrador</span>
+                </div>
+            </div>
+
+            <form method="POST" action="{{ url_for('auth.logout') }}">
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}"
+                >
+
+                <button type="submit" class="sidebar-logout">
+                    Cerrar sesión
+                </button>
+            </form>
+
+        </div>
+
+    </aside>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+
+            <div>
+                <h1>Dashboard</h1>
+                <p>Bienvenido al centro de administración de Ocean Pearl.</p>
+            </div>
+
+            <div class="header-date">
+                Panel administrativo
+            </div>
+
+        </header>
+
+
+        <!-- INDICADORES -->
+        <h2 class="section-title">Resumen general</h2>
+
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Reservas totales</span>
+                    <span class="stat-icon">▤</span>
+                </div>
+
+                <strong class="stat-value">—</strong>
+                <span class="stat-description">Pendiente de conectar</span>
+            </article>
+
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Habitaciones disponibles</span>
+                    <span class="stat-icon">⌂</span>
+                </div>
+
+                <strong class="stat-value">—</strong>
+                <span class="stat-description">Pendiente de conectar</span>
+            </article>
+
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Habitaciones ocupadas</span>
+                    <span class="stat-icon">▣</span>
+                </div>
+
+                <strong class="stat-value">—</strong>
+                <span class="stat-description">Pendiente de conectar</span>
+            </article>
+
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Clientes registrados</span>
+                    <span class="stat-icon">♙</span>
+                </div>
+
+                <strong class="stat-value">—</strong>
+                <span class="stat-description">Pendiente de conectar</span>
+            </article>
+
+        </section>
+
+
+        <!-- ACTIVIDAD DEL HOTEL -->
+        <section class="dashboard-columns">
+
+            <article class="dashboard-panel">
+
+                <div class="panel-header">
+                    <h2>Próximas llegadas</h2>
+                </div>
+
+                <div class="panel-empty">
+                    <span class="empty-icon">⌂</span>
+                    <strong>Aún no hay llegadas registradas</strong>
+                    <p>Las próximas entradas aparecerán aquí.</p>
+                </div>
+
+            </article>
+
+
+            <article class="dashboard-panel">
+
+                <div class="panel-header">
+                    <h2>Próximas salidas</h2>
+                </div>
+
+                <div class="panel-empty">
+                    <span class="empty-icon">◷</span>
+                    <strong>Aún no hay salidas registradas</strong>
+                    <p>Las próximas salidas aparecerán aquí.</p>
+                </div>
+
+            </article>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
